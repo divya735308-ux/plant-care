@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Growth Diary - Plant Care Reminder{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h2 class="h3 fw-bold text-plant mb-1">Plant Growth Diary</h2>
+        <p class="text-muted small mb-0">
+            Save dated photos and notes to watch your plants grow over time.
+        </p>
+    </div>
+
+    <!-- Filter diary timeline by plant -->
+    <form method="GET" action="{{ url_for('diary') }}" class="d-flex gap-2">
+        <select name="plant_id" class="form-select form-select-sm" onchange="this.form.submit()">
+            <option value="">All Plants</option>
+            {% for plant in plants %}
+                <option value="{{ plant.id }}" {{ 'selected' if selected_plant_id == plant.id else '' }}>
+                    {{ plant.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="row g-4">
+    <!-- Add diary entry form -->
+    <div class="col-lg-4">
+        <div class="card plant-card">
+            <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-plant mb-3">Add Diary Entry</h3>
+
+                {% if plants %}
+                    <form method="POST" action="{{ url_for('diary') }}" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="plant_id" class="form-label">Plant *</label>
+                            <select class="form-select" id="plant_id" name="plant_id" required>
+                                {% for plant in plants %}
+                                    <option
+                                        value="{{ plant.id }}"
+                                        {{ 'selected' if selected_plant_id == plant.id else '' }}
+                                    >
+                                        {{ plant.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="entry_date" class="form-label">Date *</label>
+                            <input
+                                type="date"
+                                class="form-control"
+                                id="entry_date"
+                                name="entry_date"
+                                value="{{ today.isoformat() }}"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="note" class="form-label">Growth Note *</label>
+                            <textarea
+                                class="form-control"
+                                id="note"
+                                name="note"
+                                rows="3"
+                                placeholder="New leaf sprouted, repotted today..."
+                                maxlength="500"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="photo" class="form-label">Photo (PNG/JPG/WEBP, optional)</label>
+                            <input
+                                type="file"
+                                class="form-control"
+                                id="photo"
+                                name="photo"
+                                accept="image/*"
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-plant w-100">Save Entry</button>
+                    </form>
+                {% else %}
+                    <p class="text-muted small mb-3">Add a plant first before writing in your growth diary.</p>
+                    <a href="{{ url_for('add_plant') }}" class="btn btn-plant btn-sm">+ Add Plant</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Growth timeline -->
+    <div class="col-lg-8">
+        {% if entries %}
+            <div class="diary-timeline">
+                {% for entry in entries %}
+                    <div class="diary-item mb-4">
+                        <div class="card plant-card">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <div>
+                                        <span class="badge rounded-pill bg-success me-2">
+                                            {{ entry.entry_date.strftime('%b %d, %Y') }}
+                                        </span>
+                                        <strong class="text-plant">{{ entry.plant.name }}</strong>
+                                    </div>
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for('delete_diary_entry', entry_id=entry.id) }}"
+                                        data-confirm="Delete this diary entry?"
+                                    >
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <p class="mb-3">{{ entry.note }}</p>
+
+                                {% if entry.image_filename %}
+                                    <img
+                                        src="{{ url_for('static', filename='uploads/' + entry.image_filename) }}"
+                                        alt="Photo of {{ entry.plant.name }}"
+                                        class="img-fluid rounded-3 diary-photo"
+                                    >
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card empty-state-card p-5 text-center">
+                <h3 class="h5 fw-bold text-plant mb-2">No diary entries yet</h3>
+                <p class="text-muted small mb-0">
+                    Upload a photo and write a quick note on the left to start your growth timeline.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

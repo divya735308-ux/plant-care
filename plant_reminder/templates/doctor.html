@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Plant Doctor - Plant Care Reminder{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="h3 fw-bold text-plant mb-1">Plant Doctor</h2>
+    <p class="text-muted small mb-0">
+        Select the symptoms you notice on your plant to see likely causes and simple fixes.
+    </p>
+</div>
+
+<div class="row g-4">
+    <!-- Symptom selector form -->
+    <div class="col-lg-5">
+        <div class="card plant-card">
+            <div class="card-body p-4">
+                <h3 class="h5 fw-bold text-plant mb-3">What symptoms do you see?</h3>
+
+                <form method="POST" action="{{ url_for('doctor') }}">
+                    <div class="mb-3">
+                        {% set symptom_options = [
+                            ("yellow_leaves", "Yellow leaves"),
+                            ("brown_tips", "Brown or crispy leaf tips"),
+                            ("drooping", "Drooping or wilting stems"),
+                            ("white_spots", "White powdery spots"),
+                            ("curling_leaves", "Curling or wrinkled leaves"),
+                            ("leggy_growth", "Tall, stretched (leggy) stems"),
+                            ("brown_mushy_base", "Soft, dark, or mushy stem base")
+                        ] %}
+                        {% for value, label in symptom_options %}
+                            <div class="form-check mb-2">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="sym_{{ value }}"
+                                    name="symptoms"
+                                    value="{{ value }}"
+                                    {{ 'checked' if value in selected_symptoms else '' }}
+                                >
+                                <label class="form-check-label" for="sym_{{ value }}">
+                                    {{ label }}
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="soil_state" class="form-label fw-semibold">How does the soil feel?</label>
+                        <select class="form-select" id="soil_state" name="soil_state">
+                            <option value="unsure" {{ 'selected' if soil_state == 'unsure' else '' }}>Not sure</option>
+                            <option value="wet" {{ 'selected' if soil_state == 'wet' else '' }}>Very wet / soggy</option>
+                            <option value="dry" {{ 'selected' if soil_state == 'dry' else '' }}>Bone dry</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-plant w-100">Check My Plant</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diagnosis output -->
+    <div class="col-lg-7">
+        {% if diagnoses %}
+            <div class="d-flex flex-column gap-3">
+                {% for item in diagnoses %}
+                    <div class="card plant-card">
+                        <div class="card-body p-4">
+                            <h3 class="h5 fw-bold text-plant mb-2">{{ item.symptom }}</h3>
+                            <p class="mb-2">
+                                <strong>Likely Cause:</strong> {{ item.cause }}
+                            </p>
+                            <strong class="d-block mb-1">Recommended Fixes:</strong>
+                            <ul class="mb-0 text-muted">
+                                {% for fix in item.fixes %}
+                                    <li>{{ fix }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card empty-state-card p-5 text-center">
+                <h3 class="h5 fw-bold text-plant mb-2">Ready to help!</h3>
+                <p class="text-muted small mb-0">
+                    Pick one or more symptoms on the left and click <strong>Check My Plant</strong>.
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

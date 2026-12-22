@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Plant Care Reminder{% endblock %}
+
+{% block content %}
+<!-- Hero welcome section -->
+<div class="p-4 p-md-5 mb-4 hero-box shadow-sm">
+    <div class="col-lg-8">
+        <h1 class="display-6 fw-bold text-plant">Keep Your Plants Happy and Healthy</h1>
+        <p class="lead text-muted mt-3">
+            Track your indoor and outdoor plants, schedule watering, fertilizing, and pruning
+            tasks, and get simple daily email reminders when care is due.
+        </p>
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-plant btn-lg">
+                    Go to Dashboard
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-plant btn-lg">
+                    Get Started
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-success btn-lg">
+                    Log In
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Simple 3-column overview -->
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 plant-card">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-plant">Organize Your Plants</h5>
+                <p class="card-text text-muted mb-0">
+                    Save each plant with its type, location, and personal care notes in one place.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 plant-card">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-plant">Track Care Tasks</h5>
+                <p class="card-text text-muted mb-0">
+                    Set repeating schedules for watering, fertilizing, pruning, and other tasks.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 plant-card">
+            <div class="card-body p-4">
+                <h5 class="card-title fw-bold text-plant">Daily Reminders</h5>
+                <p class="card-text text-muted mb-0">
+                    See due and overdue badges on your dashboard and get a daily 8 AM email summary.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

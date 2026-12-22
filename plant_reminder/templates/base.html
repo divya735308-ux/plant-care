@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Plant Care Reminder{% endblock %}</title>
+    <!-- Apply saved dark mode early to avoid flash -->
+    <script>
+        if (localStorage.getItem("plant_theme") === "dark") {
+            document.documentElement.setAttribute("data-theme", "dark");
+        }
+    </script>
+    <!-- Bootstrap 5 CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+    <!-- Custom green plant theme CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <!-- Top navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-plant shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ url_for('home') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M1.4 1.7c.216.289.65.84 1.725 1.274 1.093.44 2.884.774 5.834.528l.37-.023c1.823-.06 3.117.598 3.956 1.579C14.16 6.082 14.5 7.41 14.5 8.5c0 .58-.032 1.285-.229 1.997q.198.248.382.54c.756 1.2 1.19 2.563 1.348 3.966a1 1 0 0 1-1.98.198c-.13-.97-.397-1.913-.868-2.77C12.173 13.386 10.565 14 8 14c-1.854 0-3.32-.544-4.45-1.435-1.125-.887-1.89-2.095-2.391-3.383C.16 6.62.16 3.646.509 1.902L.73.806zm-.05 1.39c-.146 1.609-.008 3.809.74 5.728.457 1.17 1.13 2.213 2.079 2.961.942.744 2.185 1.22 3.83 1.221 2.588 0 4-.66 4.66-1.584-.866-.938-2.063-1.693-3.512-2.097a1 1 0 1 1 .536-1.928c1.737.484 3.153 1.375 4.212 2.495.141-.498.164-.978.164-1.306 0-.89-.288-1.988-.996-2.815-.657-.767-1.697-1.298-3.255-1.246l-.395.025c-2.73.228-4.763-.05-6.112-.594A5 5 0 0 1 1.35 3.09z"/>
+                </svg>
+                <span>Plant Care Reminder</span>
+            </a>
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNav"
+                aria-controls="mainNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 py-2 py-lg-0">
+                    {% if current_user.is_authenticated %}
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'dashboard' else '' }}"
+                                href="{{ url_for('dashboard') }}"
+                            >
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'add_plant' else '' }}"
+                                href="{{ url_for('add_plant') }}"
+                            >
+                                Add Plant
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'calendar_view' else '' }}"
+                                href="{{ url_for('calendar_view') }}"
+                            >
+                                Calendar
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'diary' else '' }}"
+                                href="{{ url_for('diary') }}"
+                            >
+                                Diary
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'doctor' else '' }}"
+                                href="{{ url_for('doctor') }}"
+                            >
+                                Plant Doctor
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <button
+                                type="button"
+                                class="btn btn-outline-light btn-sm"
+                                id="darkModeToggle"
+                                aria-label="Toggle dark mode"
+                            >
+                                Dark Mode
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <span class="nav-link text-light opacity-75">
+                                Hi, {{ current_user.name }}
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-outline-light btn-sm px-3" href="{{ url_for('logout') }}">
+                                Logout
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'home' else '' }}"
+                                href="{{ url_for('home') }}"
+                            >
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link {{ 'active fw-semibold' if request.endpoint == 'login' else '' }}"
+                                href="{{ url_for('login') }}"
+                            >
+                                Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <button
+                                type="button"
+                                class="btn btn-outline-light btn-sm"
+                                id="darkModeToggle"
+                                aria-label="Toggle dark mode"
+                            >
+                                Dark Mode
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-light btn-sm text-success fw-semibold px-3" href="{{ url_for('register') }}">
+                                Register
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main page content -->
+    <main class="container py-4 py-md-5 flex-grow-1">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show rounded-3 shadow-sm mb-4" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Toast notification container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="appToast" class="toast align-items-center border-0" role="alert" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold" id="appToastBody"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple footer -->
+    <footer class="footer-bar border-top py-3 text-center text-muted small">
+        <div class="container">
+            Plant Care Reminder App
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Small custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

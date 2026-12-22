@@ -1,0 +1,300 @@
+/* Soft green page background */
+body {
+    background-color: #f3f8f3;
+    color: #1f2d24;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Main green navbar and accents */
+.bg-plant {
+    background-color: #2d6a4f;
+}
+
+.text-plant {
+    color: #1b4332;
+}
+
+.footer-bar {
+    background-color: #ffffff;
+}
+
+/* Primary green button */
+.btn-plant {
+    background-color: #2d6a4f;
+    border-color: #2d6a4f;
+    color: #ffffff;
+}
+
+.btn-plant:hover,
+.btn-plant:focus {
+    background-color: #1b4332;
+    border-color: #1b4332;
+    color: #ffffff;
+}
+
+/* Green focus highlight on form fields */
+.form-control:focus,
+.form-select:focus {
+    border-color: #52b788;
+    box-shadow: 0 0 0 0.2rem rgba(45, 106, 79, 0.2);
+}
+
+/* Home page hero box */
+.hero-box {
+    background-color: #e9f5ec;
+    border: 1px solid #cce3d2;
+    border-radius: 1rem;
+}
+
+/* Rounded plant cards with soft shadow and subtle entrance */
+.plant-card {
+    border: 1px solid #d5e8da;
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px rgba(27, 67, 50, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    animation: fadeUp 0.25s ease;
+}
+
+.plant-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 67, 50, 0.12);
+}
+
+.plant-card-header {
+    background-color: #eaf5ec;
+    border-bottom: 1px solid #d5e8da;
+    border-radius: 1rem 1rem 0 0 !important;
+    padding: 1rem 1.25rem;
+}
+
+/* Circular green badge for the plant icon */
+.plant-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #d8f3dc;
+    color: #1b4332;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.plant-icon-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #d8f3dc;
+    color: #1b4332;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Plant notes and smart schedule box */
+.plant-notes {
+    background-color: #f8fbf8;
+    border-left: 3px solid #74c69d;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.35rem;
+}
+
+.guide-schedule-box {
+    background-color: #f8fbf8;
+}
+
+/* Colored badges for care task types */
+.badge-watering {
+    background-color: #0d6efd;
+    color: #ffffff;
+}
+
+.badge-fertilizing {
+    background-color: #e66a00;
+    color: #ffffff;
+}
+
+.badge-pruning {
+    background-color: #6f42c1;
+    color: #ffffff;
+}
+
+.badge-other {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+.badge-upcoming {
+    background-color: #d8f3dc;
+    color: #1b4332;
+}
+
+/* Comfortable spacing inside task list */
+.task-item {
+    padding: 0.85rem 1rem;
+    transition: background-color 0.25s ease;
+}
+
+.task-done-flash {
+    background-color: #e8f8ec !important;
+}
+
+/* Virtual plant display box and gentle sway */
+.virtual-plant-box {
+    background-color: #f2f9f3;
+    border: 1px solid #d5e8da;
+    min-width: 112px;
+}
+
+.virtual-plant-sway {
+    transform-origin: bottom center;
+    animation: gentleSway 3.5s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Center login and register cards nicely on the page */
+.auth-wrapper {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Friendly empty-state card */
+.empty-state-card {
+    border: 2px dashed #b7dfc2;
+    border-radius: 1rem;
+    background-color: #ffffff;
+}
+
+/* Calendar grid */
+.calendar-table th {
+    background-color: #eaf5ec;
+    color: #1b4332;
+    font-size: 0.85rem;
+}
+
+.calendar-cell {
+    min-width: 110px;
+    height: 115px;
+    vertical-align: top;
+    padding: 0.4rem !important;
+}
+
+.calendar-today {
+    background-color: #effaf1 !important;
+}
+
+.calendar-outside {
+    background-color: #f8f9fa !important;
+    opacity: 0.65;
+}
+
+.calendar-event {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.3rem;
+    margin-bottom: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Growth Diary timeline */
+.diary-timeline {
+    border-left: 3px solid #74c69d;
+    padding-left: 1.25rem;
+}
+
+.diary-item {
+    position: relative;
+}
+
+.diary-item::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #2d6a4f;
+    position: absolute;
+    left: -1.68rem;
+    top: 1.4rem;
+}
+
+.diary-photo {
+    max-height: 280px;
+    object-fit: cover;
+}
+
+/* Dark mode theme overrides */
+html[data-theme="dark"] body {
+    background-color: #131c16;
+    color: #e4ede6;
+}
+
+html[data-theme="dark"] .bg-plant {
+    background-color: #1b4332;
+}
+
+html[data-theme="dark"] .text-plant {
+    color: #95d5b2;
+}
+
+html[data-theme="dark"] .text-muted {
+    color: #a9bdb0 !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .footer-bar,
+html[data-theme="dark"] .empty-state-card {
+    background-color: #1d2a22 !important;
+    color: #e4ede6 !important;
+    border-color: #2e4336 !important;
+}
+
+html[data-theme="dark"] .plant-card-header,
+html[data-theme="dark"] .hero-box,
+html[data-theme="dark"] .virtual-plant-box,
+html[data-theme="dark"] .plant-notes,
+html[data-theme="dark"] .guide-schedule-box,
+html[data-theme="dark"] .calendar-table th {
+    background-color: #233429 !important;
+    color: #e4ede6 !important;
+    border-color: #324a3b !important;
+}
+
+html[data-theme="dark"] .calendar-cell {
+    background-color: #1d2a22;
+    color: #e4ede6;
+    border-color: #2e4336;
+}
+
+html[data-theme="dark"] .calendar-today {
+    background-color: #243b2c !important;
+}
+
+html[data-theme="dark"] .calendar-outside {
+    background-color: #16201a !important;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select {
+    background-color: #152019;
+    color: #e4ede6;
+    border-color: #354f3f;
+}
+
+html[data-theme="dark"] .bg-light {
+    background-color: #233429 !important;
+    color: #e4ede6 !important;
+}

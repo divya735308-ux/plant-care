@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if task %}Edit Care Task{% else %}Add Care Task{% endif %} - Plant Care Reminder
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card plant-card">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="h4 fw-bold text-plant mb-1">
+                    {% if task %}Edit Care Task{% else %}Add Care Task{% endif %}
+                </h2>
+                <p class="text-muted small mb-3">
+                    For plant: <strong>{{ plant.name }}</strong>
+                    {% if plant.plant_type %}({{ plant.plant_type }}){% endif %}
+                </p>
+
+                {% if guide %}
+                    <!-- Smart Care Guide tip for this plant type -->
+                    <div class="alert alert-success small mb-3">
+                        <strong>{{ guide.name }} Care Tip:</strong> {{ guide.sunlight_tip }}
+                        <div class="mt-1 text-muted">
+                            Suggested: Water every {{ guide.watering_days }}d &middot;
+                            Fertilize every {{ guide.fertilizing_days }}d &middot;
+                            Prune every {{ guide.pruning_days }}d
+                        </div>
+                    </div>
+                    {% if not task %}
+                        <script id="taskGuideData" type="application/json">{{ guide | tojson }}</script>
+                    {% endif %}
+                {% endif %}
+
+                <!-- Care task add/edit form -->
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="task_type" class="form-label">Task Type *</label>
+                        {% set selected_type = task.task_type if task else 'watering' %}
+                        <select class="form-select" id="task_type" name="task_type" required>
+                            <option value="watering" {{ 'selected' if selected_type == 'watering' else '' }}>Watering</option>
+                            <option value="fertilizing" {{ 'selected' if selected_type == 'fertilizing' else '' }}>Fertilizing</option>
+                            <option value="pruning" {{ 'selected' if selected_type == 'pruning' else '' }}>Pruning</option>
+                            <option value="other" {{ 'selected' if selected_type == 'other' else '' }}>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="interval_days" class="form-label">Repeat Every (Days) *</label>
+                        <input
+                            type="number"
+                            class="form-control"
+                            id="interval_days"
+                            name="interval_days"
+                            min="1"
+                            max="3650"
+                            value="{{ task.interval_days if task else (guide.watering_days if guide else 7) }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="last_done" class="form-label">Last Done Date (Optional)</label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="last_done"
+                            name="last_done"
+                            value="{{ task.last_done.isoformat() if task and task.last_done else '' }}"
+                        >
+                        <div class="form-text">
+                            Leave blank if this task is due today. Otherwise, the next due date will
+                            be calculated from this date.
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-plant">
+                            {% if task %}Save Changes{% else %}Add Task{% endif %}
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

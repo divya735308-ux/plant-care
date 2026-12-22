@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if plant %}Edit Plant{% else %}Add Plant{% endif %} - Plant Care Reminder
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card plant-card">
+            <div class="card-body p-4 p-md-5">
+                <h2 class="h4 fw-bold text-plant mb-1">
+                    {% if plant %}Edit Plant{% else %}Add New Plant{% endif %}
+                </h2>
+                <p class="text-muted small mb-4">
+                    Pick a plant from the Smart Care Guide to auto-fill care intervals and sunlight tips.
+                </p>
+
+                <!-- Smart Care Guide data for JS -->
+                <script id="plantGuidesData" type="application/json">{{ plant_guides | tojson }}</script>
+
+                <!-- Plant add/edit form -->
+                <form method="POST">
+                    <!-- Smart Care Guide dropdown -->
+                    <div class="mb-3">
+                        <label for="plantPreset" class="form-label">Smart Care Guide (Optional Preset)</label>
+                        <select class="form-select" id="plantPreset">
+                            <option value="">-- Choose a plant guide (Rose, Tulsi, Money Plant...) --</option>
+                            {% for guide_name in plant_guides.keys() %}
+                                <option
+                                    value="{{ guide_name }}"
+                                    {{ 'selected' if plant and plant.plant_type and plant.plant_type.lower() == guide_name.lower() else '' }}
+                                >
+                                    {{ guide_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Live sunlight tip box -->
+                    <div id="guideTipBox" class="alert alert-success small d-none mb-3" role="status">
+                        <strong>Sunlight &amp; Care Tip:</strong>
+                        <span id="guideTipText"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Plant Name *</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            value="{{ plant.name if plant else '' }}"
+                            placeholder="e.g., Balcony Tulsi"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="plant_type" class="form-label">Plant Type</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="plant_type"
+                            name="plant_type"
+                            value="{{ plant.plant_type or '' if plant else '' }}"
+                            placeholder="e.g., Rose, Tulsi, Money Plant, Aloe Vera"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="location" class="form-label">Location</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="location"
+                            name="location"
+                            value="{{ plant.location or '' if plant else '' }}"
+                            placeholder="e.g., Living Room Window, Balcony"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="is_outdoor"
+                            name="is_outdoor"
+                            {{ 'checked' if plant and plant.is_outdoor else '' }}
+                        >
+                        <label class="form-check-label" for="is_outdoor">
+                            Outdoor plant (get rain skip alerts from Weather Forecast)
+                        </label>
+                    </div>
+
+                    {% if not plant %}
+                        <!-- Optional auto-filled care schedule -->
+                        <div class="border rounded-3 p-3 mb-3 guide-schedule-box">
+                            <div class="form-check mb-2">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    id="auto_add_tasks"
+                                    name="auto_add_tasks"
+                                >
+                                <label class="form-check-label fw-semibold text-plant" for="auto_add_tasks">
+                                    Auto-create care tasks from these intervals
+                                </label>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-sm-4">
+                                    <label for="watering_days" class="form-label small mb-1">Watering (days)</label>
+                                    <input
+                                        type="number"
+                                        class="form-control form-control-sm"
+                                        id="watering_days"
+                                        name="watering_days"
+                                        min="1"
+                                        max="3650"
+                                        placeholder="e.g. 3"
+                                    >
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="fertilizing_days" class="form-label small mb-1">Fertilizing (days)</label>
+                                    <input
+                                        type="number"
+                                        class="form-control form-control-sm"
+                                        id="fertilizing_days"
+                                        name="fertilizing_days"
+                                        min="1"
+                                        max="3650"
+                                        placeholder="e.g. 21"
+                                    >
+                                </div>
+                                <div class="col-sm-4">
+                                    <label for="pruning_days" class="form-label small mb-1">Pruning (days)</label>
+                                    <input
+                                        type="number"
+                                        class="form-control form-control-sm"
+                                        id="pruning_days"
+                                        name="pruning_days"
+                                        min="1"
+                                        max="3650"
+                                        placeholder="e.g. 30"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label for="notes" class="form-label">Notes</label>
+                        <textarea
+                            class="form-control"
+                            id="notes"
+                            name="notes"
+                            rows="3"
+                            maxlength="500"
+                            placeholder="Sunlight needs, soil tips, or extra notes"
+                        >{{ plant.notes or '' if plant else '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-plant">
+                            {% if plant %}Save Changes{% else %}Add Plant{% endif %}
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
